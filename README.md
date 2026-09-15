@@ -47,6 +47,8 @@ Future AI-assisted review features will be optional and must require explicit us
 
 The application is a static HTML page. The browser diff dependency is vendored at `vendor/diff.min.js` so the app does not depend on a CDN at runtime. A GitHub Actions smoke test verifies that the vendored renderer can produce line-numbered additions and deletions.
 
+Comparison uses the original word-level algorithm in a Web Worker when served over HTTP. Browsers that block workers for local files use the library's asynchronous comparison instead. Results are inserted in batches while retaining all lines, original highlighting, and the original input/HTML cache. No size cutoff or coarse comparison is applied. Highly different texts can still take time to compute, and browser storage quotas still apply. Run `node tests/smoke.cjs` to check exact output compatibility, full rendering, persistence, and cancellation of superseded comparisons.
+
 To test changes manually:
 
 1. Open `index.html`.
